@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Alunos{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Alunos</h1>
+
+{% for m in get_flashed_messages() %}
+<div class="alert alert-info">{{ m }}</div>
+{% endfor %}
+
+<div class="card mb-4">
+    <div class="card-header">Nova turma</div>
+    <div class="card-body">
+        <form method="post" action="{{ url_for('admin.criar_turma') }}" class="d-flex gap-2">
+            <input type="text" name="nome" class="form-control" placeholder="Ex: 12A" required>
+            <button class="btn btn-primary">Criar</button>
+        </form>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">Novo aluno</div>
+    <div class="card-body">
+        <form method="post" class="row g-2">
+            <div class="col-md-6"><input type="text" name="nome" class="form-control" placeholder="Nome" required></div>
+            <div class="col-md-6"><input type="text" name="numero" class="form-control" placeholder="N Aluno" required></div>
+            <div class="col-md-6"><input type="password" name="password" class="form-control" placeholder="Password" required></div>
+            <div class="col-md-8">
+                <select name="turma_id" class="form-select">
+                    <option value="">Sem turma</option>
+                    {% for t in turmas %}
+                    <option value="{{ t.id }}">{{ t.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4"><button class="btn btn-primary w-100">Criar aluno</button></div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>N</th>
+            <th>Nome</th>
+            <th>Palavra-passe</th>
+            <th>Turma</th>
+            <th>Notas</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for a in alunos %}
+    {% set notas = resultados.get(a.numero, []) %}
+        <tr>
+            <td>{{ a.numero }}</td>
+            <td>{{ a.nome }}</td>
+            <td>
+                {{ a.user.password_hash if a.user else '-' }}
+                <form method="post" action="{{ url_for('admin.alterar_password', aluno_id=a.id) }}" class="d-flex gap-1 mt-1">
+                    <input type="password" name="password" class="form-control form-control-sm" placeholder="Nova" required>
+                    <button class="btn btn-sm btn-outline-secondary">Alterar</button>
+                </form>
+            </td>
+            <td>{{ a.turma.nome if a.turma else '-' }}</td>
+            <td>
+                {% if notas %}
+                    {% for r in notas %}
+                    <span class="badge text-bg-{{ 'success' if r.nota == r.total else 'secondary' }}" title="{{ r.data.strftime('%d/%m/%Y %H:%M') }}">
+                        {{ r.nota }}/{{ r.total }}
+                    </span>
+                    {% endfor %}
+                {% else %}
+                    <span class="text-muted">sem nota</span>
+                {% endif %}
+            </td>
+            <td>
+                <form method="post" action="{{ url_for('admin.apagar_aluno', aluno_id=a.id) }}">
+                    <button class="btn btn-sm btn-danger">Apagar</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

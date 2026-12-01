@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Exame{% endblock %}
+
+{% block content %}
+
+<div class="mx-auto p-4" style="max-width: 360px;">
+    <h1 class="text-start mb-4">Exame</h1>
+
+    {% if nota is defined %}
+    <div class="alert alert-success">Nota: {{ nota }} / {{ total }}</div>
+    {% endif %}
+
+    <form method="post">
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <p class="mb-3">1. Quanto e 1+1 ?</p>
+
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <input type="radio" class="btn-check" name="q1" id="radioDefault1" value="1">
+                    <label class="btn btn-outline-primary px-4" for="radioDefault1">1</label>
+
+                    <input type="radio" class="btn-check" name="q1" id="radioDefault2" value="2">
+                    <label class="btn btn-outline-primary px-4" for="radioDefault2">2</label>
+
+                    <input type="radio" class="btn-check" name="q1" id="radioDefault3" value="3">
+                    <label class="btn btn-outline-primary px-4" for="radioDefault3">3</label>
+
+                    <input type="radio" class="btn-check" name="q1" id="radioDefault4" value="4">
+                    <label class="btn btn-outline-primary px-4" for="radioDefault4">4</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <p class="mb-3">2. Qual a capital de Alemanha?</p>
+
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <input type="radio" class="btn-check" name="q2" id="capital1" value="paris">
+                    <label class="btn btn-outline-primary px-4" for="capital1">Paris</label>
+
+                    <input type="radio" class="btn-check" name="q2" id="capital2" value="berlin">
+                    <label class="btn btn-outline-primary px-4" for="capital2">Berlin</label>
+
+                    <input type="radio" class="btn-check" name="q2" id="capital3" value="kyiv">
+                    <label class="btn btn-outline-primary px-4" for="capital3">Kyiv</label>
+
+                    <input type="radio" class="btn-check" name="q2" id="capital4" value="madrid">
+                    <label class="btn btn-outline-primary px-4" for="capital4">Madrid</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <p class="mb-3">3. O Arco-iris tem 6 cores.</p>
+
+                <div class="d-flex gap-2 mb-4">
+                    <input type="radio" class="btn-check" name="q3" id="berlinTrue" value="V">
+                    <label class="btn btn-outline-success px-4" for="berlinTrue">Verdadeiro</label>
+
+                    <input type="radio" class="btn-check" name="q3" id="berlinFalse" value="F">
+                    <label class="btn btn-outline-danger px-4" for="berlinFalse">Falso</label>
+                </div>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn btn-outline-danger">Concluir Exame</button>
+
+    </form>
+</div>
+
+{% endblock %}

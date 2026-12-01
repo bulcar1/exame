@@ -1,0 +1,8 @@
+<div class="color-box d-flex justify-content-between align-items-center">
+    <span>PROVA DE CONHECIMENTOS GERAIS</span>
+    <div>
+        {% if session.get('role') %}
+        <a class="btn btn-outline-light" href="{{ url_for('home.logout') }}">Logout</a>
+        {% endif %}
+    </div>
+</div>
